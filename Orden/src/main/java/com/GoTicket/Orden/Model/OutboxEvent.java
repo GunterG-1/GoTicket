@@ -38,4 +38,9 @@ public class OutboxEvent {
     private LocalDateTime createdAt;
 
     private LocalDateTime publishedAt;
+
+    @Column(nullable = false)
+    private boolean kinesisPublished;
+
+    private LocalDateTime kinesisPublishedAt;
 }

@@ -116,7 +116,7 @@ public class OrdenServiceImpl implements OrdenService {
                 savedOrder.getCantidad(), savedOrder.getTotal(), savedOrder.getSector(), savedOrder.getIdEntradaReventa(),
                 savedOrder.getIdReserva(), savedOrder.getExpiraReserva());
             outboxRepository.save(new OutboxEvent(null, "ORDEN_CREADA", objectMapper.writeValueAsString(event),
-                false, 0, LocalDateTime.now(), null));
+                false, 0, LocalDateTime.now(), null, false, null));
         } catch (Exception exception) {
             throw new IllegalStateException("No se pudo registrar el evento de orden", exception);
         }
